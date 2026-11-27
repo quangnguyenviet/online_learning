@@ -29,6 +29,7 @@ media/
 *.iml
 /target/
 /.idea/
+.idea/
 # Maven Wrapper: keep the wrapper metadata so ./mvnw works on a fresh clone
 **/.mvn/*
 !**/.mvn/wrapper/

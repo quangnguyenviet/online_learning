@@ -23,6 +23,7 @@ name: ol-local
 services:
   # ============ Infrastructure (same as the old docker-compose.yaml) ============
   postgres:
+    profiles: ["infra"]
     image: postgres:14
     environment:
       POSTGRES_DB: online_learning_db
@@ -39,6 +40,7 @@ services:
       retries: 10
 
   redis:
+    profiles: ["infra"]
     image: redis:7-alpine
     command: ["redis-server", "--appendonly", "yes"]
     ports:
@@ -47,12 +49,14 @@ services:
       - ol_redis:/data
 
   zookeeper:
+    profiles: ["infra"]
     image: confluentinc/cp-zookeeper:7.4.0
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
 
   kafka:
+    profiles: ["infra"]
     image: confluentinc/cp-kafka:7.4.0
     depends_on:
       - zookeeper
@@ -68,6 +72,7 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
 
   kafka-ui:
+    profiles: ["infra"]
     image: provectuslabs/kafka-ui:latest
     depends_on:
       - kafka
