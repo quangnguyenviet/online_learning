@@ -16,7 +16,7 @@ Tài liệu này liệt kê các bước cần thiết để triển khai hoàn 
     - `eureka.client.register-with-eureka=false`
     - `eureka.client.fetch-registry=false`
 
-## 3. Cấu hình Producer (online_learning_server)
+## 3. Cấu hình Producer (online_learning_core)
 - [x] Thêm dependency `spring-cloud-starter-netflix-eureka-client` và `spring-kafka`.
 - [x] Thêm cấu hình Eureka Client trong `application.properties`:
     - `spring.application.name=online-learning-server`

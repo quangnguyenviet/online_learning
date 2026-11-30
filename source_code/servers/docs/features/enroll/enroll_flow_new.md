@@ -35,7 +35,7 @@ Hệ thống chuyển dịch sang mô hình Microservices/Event-driven:
 ## 3. Luồng xử lý chi tiết (Enhanced Flow)
 
 ### Bước 1: Lưu dữ liệu đăng ký (Tương tự luồng cũ)
-Khi nhận được callback từ ZaloPay hoặc đăng ký khóa học miễn phí, `online_learning_server` sẽ:
+Khi nhận được callback từ ZaloPay hoặc đăng ký khóa học miễn phí, `online_learning_core` sẽ:
 - Lưu bản ghi vào bảng `registers` trong Database.
 
 ### Bước 2: Phát sự kiện (Publish Event)

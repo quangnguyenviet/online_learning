@@ -1,4 +1,4 @@
-# Build online_learning_server from source - no local JDK/Maven needed.
+# Build online_learning_core from source - no local JDK/Maven needed.
 # Usage: docker compose -f <repo-root>/docker-compose.local.yaml up -d --build
 # Note: the .env file is NOT baked into the image; compose mounts it at /app/.env
 # at runtime, where Spring picks it up via spring.config.import=optional:file:.env.

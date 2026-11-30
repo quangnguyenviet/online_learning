@@ -1,10 +1,10 @@
 # Sơ đồ lớp (Class Diagram) - Kafka Enrollment Notification
 
-Sơ đồ dưới đây mô tả mối quan hệ giữa các lớp trong cả hai dịch vụ `online_learning_server` và `notification-service`.
+Sơ đồ dưới đây mô tả mối quan hệ giữa các lớp trong cả hai dịch vụ `online_learning_core` và `notification-service`.
 
 ```mermaid
 classDiagram
-    namespace online_learning_server {
+    namespace online_learning_core {
         class RegisterController {
             -RegisterService registerService
             +checkIfRegistered(String courseId)

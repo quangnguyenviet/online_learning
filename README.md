@@ -134,7 +134,7 @@ online_learning/
         ├── eureka-server/                   # Service Discovery (port 8761)
         ├── services/
         │   └── notification/                # Email notification consumer qua Kafka (port 8081)
-        ├── online_learning_server/           # API chính (port 8080, context-path /online_learning)
+        ├── online_learning_core/           # API chính (port 8080, context-path /online_learning)
         │   ├── BACKEND_RUN_GUIDE.md
         │   ├── docker-compose.yaml          # PostgreSQL, Redis, Kafka, Kafka UI
         │   ├── .env-example / .env          # Biến môi trường (JWT, DB, Redis, Zalopay, storage...)
@@ -160,10 +160,10 @@ online_learning/
 
 ### 1) Khởi động hạ tầng (Docker Compose)
 
-File `docker-compose.yaml` nằm trong thư mục `online_learning_server/` (cùng level với `pom.xml`):
+File `docker-compose.yaml` nằm trong thư mục `online_learning_core/` (cùng level với `pom.xml`):
 
 ```bash
-cd source_code/servers/online_learning_server
+cd source_code/servers/online_learning_core
 docker compose up -d
 ```
 
@@ -180,10 +180,10 @@ Kiểm tra: `docker compose ps`.
 
 ### 2) Chạy Backend (API chính)
 
-Tài liệu chi tiết: [BACKEND_RUN_GUIDE.md](source_code/servers/online_learning_server/BACKEND_RUN_GUIDE.md)
+Tài liệu chi tiết: [BACKEND_RUN_GUIDE.md](source_code/servers/online_learning_core/BACKEND_RUN_GUIDE.md)
 
 ```bash
-cd source_code/servers/online_learning_server
+cd source_code/servers/online_learning_core
 
 # .env đã có sẵn trong repo với giá trị mặc định chạy local
 # (chỉ cần sửa ffmpeg.path và các key storage/Zalopay nếu bạn dùng riêng)
@@ -234,7 +234,7 @@ Truy cập **http://localhost:3000**.
 
 ```bash
 # Chạy test backend (H2 + application-test.properties)
-cd source_code/servers/online_learning_server
+cd source_code/servers/online_learning_core
 mvn test
 
 # Build production
@@ -259,7 +259,7 @@ Nếu gặp vấn đề khi cài đặt hoặc chạy dự án:
 1. Kiểm tra hạ tầng: `docker compose ps` (Postgres/Redis/Kafka phải `Up`).
 2. Xem mục troubleshooting trong:
    - [source_code/online_learning_client/FRONTEND_RUN_GUIDE.md](source_code/online_learning_client/FRONTEND_RUN_GUIDE.md)
-   - [source_code/servers/online_learning_server/BACKEND_RUN_GUIDE.md](source_code/servers/online_learning_server/BACKEND_RUN_GUIDE.md)
+   - [source_code/servers/online_learning_core/BACKEND_RUN_GUIDE.md](source_code/servers/online_learning_core/BACKEND_RUN_GUIDE.md)
 3. Kiểm tra `.env` của backend có đủ biến (đặc biệt `JWT_SIGNER_KEY`).
 4. Kiểm tra logs trong terminal và browser console.
 

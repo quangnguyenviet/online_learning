@@ -8,14 +8,14 @@ Hướng dẫn chạy chi tiết (cài đặt, docker-compose, FFmpeg, `.env`, E
 ## Yêu cầu chính
 
 - **JDK 21** và **Maven 3.8+**
-- **PostgreSQL, Redis, Kafka** — chạy sẵn bằng Docker Compose, file `docker-compose.yaml` nằm ngay trong thư mục `online_learning_server/` (khuyến nghị dùng)
+- **PostgreSQL, Redis, Kafka** — chạy sẵn bằng Docker Compose, file `docker-compose.yaml` nằm ngay trong thư mục `online_learning_core/` (khuyến nghị dùng)
 - **FFmpeg (ffprobe)** — cho tính năng video
 
 ## Chạy nhanh
 
 ```bash
-# 1. Hạ tầng (docker-compose.yaml nằm ngay trong thư mục online_learning_server/)
-cd source_code/servers/online_learning_server
+# 1. Hạ tầng (docker-compose.yaml nằm ngay trong thư mục online_learning_core/)
+cd source_code/servers/online_learning_core
 docker compose up -d
 
 # 2. Backend (cùng thư mục đó)

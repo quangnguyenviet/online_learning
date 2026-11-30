@@ -1,6 +1,6 @@
 # Hướng dẫn chạy dự án Backend Online Learning (Spring Boot)
 
-Tài liệu này hướng dẫn chi tiết cách cài đặt và chạy **online_learning_server** (API chính, port `8080`, context-path `/online_learning`).
+Tài liệu này hướng dẫn chi tiết cách cài đặt và chạy **online_learning_core** (API chính, port `8080`, context-path `/online_learning`).
 
 ## 1. Yêu cầu hệ thống
 
@@ -13,10 +13,10 @@ Tài liệu này hướng dẫn chi tiết cách cài đặt và chạy **online
 
 ## 2. Khởi động hạ tầng bằng Docker Compose
 
-Tất cả hạ tầng phụ (PostgreSQL, Redis, Kafka, Kafka UI) được chạy từ file `docker-compose.yaml` **cùng thư mục với dự án này** (`source_code/servers/online_learning_server/`):
+Tất cả hạ tầng phụ (PostgreSQL, Redis, Kafka, Kafka UI) được chạy từ file `docker-compose.yaml` **cùng thư mục với dự án này** (`source_code/servers/online_learning_core/`):
 
 ```bash
-cd source_code/servers/online_learning_server
+cd source_code/servers/online_learning_core
 docker compose up -d
 ```
 
@@ -46,7 +46,7 @@ Kiểm tra nhanh: chạy `ffprobe -version` trong terminal (thêm thư mục `bi
 
 ## 4. Cấu hình môi trường (`.env`)
 
-File `application.properties` đọc các biến cấu hình qua placeholder `${...}`, nên bạn cần tạo file `.env` trong thư mục `online_learning_server/`:
+File `application.properties` đọc các biến cấu hình qua placeholder `${...}`, nên bạn cần tạo file `.env` trong thư mục `online_learning_core/`:
 
 1. Copy file `.env-example` → `.env` (`.env` đã được gitignore; `.env-example` có trong repo với giá trị mẫu).
 2. Điền tối thiểu các biến sau (`.env` mẫu trong repo đã có sẵn cho chạy local, chỉ cần rà soát lại):
@@ -69,7 +69,7 @@ File `application.properties` đọc các biến cấu hình qua placeholder `${
 ## 5. Cài đặt dependencies
 
 ```bash
-cd source_code/servers/online_learning_server
+cd source_code/servers/online_learning_core
 mvn clean install
 ```
 

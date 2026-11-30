@@ -6,10 +6,10 @@
 # This replaces the old "docker compose up" infra stack (postgres/redis/kafka)
 # AND runs the 3 Java services in containers. Before first use, stop the old
 # stack so ports 5432/6379/9092/8090 are free:
-#     docker compose -f source_code/servers/online_learning_server/docker-compose.yaml down
+#     docker compose -f source_code/servers/online_learning_core/docker-compose.yaml down
 #
 # Config notes:
-#   - The app container bind-mounts source_code/servers/online_learning_server/.env
+#   - The app container bind-mounts source_code/servers/online_learning_core/.env
 #     to /app/.env (read-only); Spring loads it via
 #     spring.config.import=optional:file:.env[.properties]. If the file is missing,
 #     copy .env-example to .env first.
@@ -91,7 +91,7 @@ services:
       - "8761:8761"
 
   app:
-    build: ./source_code/servers/online_learning_server
+    build: ./source_code/servers/online_learning_core
     image: ol-app
     depends_on:
       postgres:
@@ -106,7 +106,7 @@ services:
       - "8080:8080"
     volumes:
       # Spring loads this at startup via spring.config.import=optional:file:.env[.properties]
-      - ./source_code/servers/online_learning_server/.env:/app/.env:ro
+      - ./source_code/servers/online_learning_core/.env:/app/.env:ro
     environment:
       # prod profile: all its placeholders are filled by the env vars below
       SPRING_PROFILES_ACTIVE: prod
