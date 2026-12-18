@@ -17,10 +17,11 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
+        api: 'modern-compiler',
         // CRA (webpack sass-loader) có include src/ vào includePaths nên
         // các file .scss dùng `@use "var.scss"` (không đường dẫn tương đối).
         // Vite cần khai báo thủ công tương đương:
-        includePaths: [path.resolve(__dirname, './src')],
+        loadPaths: [path.resolve(__dirname, './src')],
       },
     },
   },
