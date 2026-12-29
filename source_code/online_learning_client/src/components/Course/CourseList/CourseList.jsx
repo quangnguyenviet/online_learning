@@ -8,6 +8,7 @@ export default function CourseList(props) {
     const navigation = useNavigate();
 
     const handleClick = (courseId) => {
+        if (!courseId) return;
         navigation(`/courses/${courseId}`);
     };
 

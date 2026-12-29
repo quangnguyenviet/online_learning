@@ -10,20 +10,28 @@ export default function CourseDetail() {
 
     const [course, setCourse] = useState({});
     const [loading, setLoading] = useState(true);
+    const [notFound, setNotFound] = useState(false);
 
     const fetchCourseById = async (id) => {
         try {
             const response = await CourseApi.getCourseById(id);
             setCourse(response.data);
-            setLoading(false);
-            console.log(response);
         } catch (error) {
             console.error("Error fetching course by ID:", error);
-            throw error;
+            setNotFound(true);
+        } finally {
+            setLoading(false);
         }
     };
 
     useEffect(() => {
+        if (!courseId || courseId === "null" || courseId === "undefined") {
+            setNotFound(true);
+            setLoading(false);
+            return;
+        }
+        setNotFound(false);
+        setLoading(true);
         fetchCourseById(courseId);
     }, [courseId]);
 
@@ -38,6 +46,8 @@ export default function CourseDetail() {
                 </div> */}
                 {loading ? (
                     <div className={styles.loading}>Đang tải thông tin khóa học...</div>
+                ) : notFound ? (
+                    <div className={styles.loading}>Không tìm thấy khóa học này.</div>
                 ) : (
                     <div className={styles.content}>
                         <div className={styles.main}>

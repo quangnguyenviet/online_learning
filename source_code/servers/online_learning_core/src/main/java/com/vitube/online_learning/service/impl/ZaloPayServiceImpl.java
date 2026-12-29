@@ -105,6 +105,12 @@ public class ZaloPayServiceImpl implements ZaloPayService {
 
         CreateOrderResponse response = mono.block();
 
+        log.info("ZaloPay create-order response: return_code={}, return_message={}, sub_return_code={}, sub_return_message={}, order_url={}",
+                response != null ? response.getReturn_code() : null,
+                response != null ? response.getReturn_message() : null,
+                response != null ? response.getSub_return_code() : null,
+                response != null ? response.getSub_return_message() : null,
+                response != null ? response.getOrder_url() : null);
 
         return ApiResponse.builder()
                 .status(1000)

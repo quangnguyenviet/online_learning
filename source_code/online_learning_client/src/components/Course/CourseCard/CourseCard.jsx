@@ -30,7 +30,7 @@ export default function CourseCard(props) {
         <div className="course-card">
             <div
                 className="course-card__item"
-                onClick={() => handleClick(course.id)}
+                onClick={() => course?.id && handleClick(course.id)}
                 tabIndex={0}
                 role="button"
             >
