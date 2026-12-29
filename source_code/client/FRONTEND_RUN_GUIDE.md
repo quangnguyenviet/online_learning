@@ -33,7 +33,7 @@ npm --version
 ### Bước 1: Clone Source Code
 ```bash
 git clone <repository-url>
-cd online_learning/source_code/online_learning_client
+cd online_learning/source_code/client
 ```
 
 ### Bước 2: Cài Đặt Dependencies
@@ -54,7 +54,7 @@ yarn install
 ## ⚙️ Cấu Hình Môi Trường
 
 ### File `.env`
-Tạo file `.env` **trong thư mục client** (`source_code/online_learning_client/`) với nội dung sau:
+Tạo file `.env` **trong thư mục client** (`source_code/client/`) với nội dung sau:
 
 ```env
 # URL của Backend API (bao gồm context-path /online_learning)

@@ -124,7 +124,7 @@ online_learning/
 ├── README.md
 ├── demoImages/
 └── source_code/
-    ├── online_learning_client/              # Frontend React (port 3000)
+    ├── client/                              # Frontend React (port 3000)
     │   ├── FRONTEND_RUN_GUIDE.md
     │   ├── .env                             # REACT_APP_BASE_URL (tạo từ .env.example)
     │   ├── package.json
@@ -215,10 +215,10 @@ cd source_code/servers/services/notification; mvn spring-boot:run
 
 ### 3) Chạy Frontend
 
-Tài liệu chi tiết: [FRONTEND_RUN_GUIDE.md](source_code/online_learning_client/FRONTEND_RUN_GUIDE.md)
+Tài liệu chi tiết: [FRONTEND_RUN_GUIDE.md](source_code/client/FRONTEND_RUN_GUIDE.md)
 
 ```bash
-cd source_code/online_learning_client
+cd source_code/client
 
 # Tạo file .env (bị gitignore):
 #   REACT_APP_BASE_URL=http://localhost:8080/online_learning
@@ -258,7 +258,7 @@ java -jar target/online_learning-0.0.1-SNAPSHOT.jar --spring.profiles.active=pro
 Nếu gặp vấn đề khi cài đặt hoặc chạy dự án:
 1. Kiểm tra hạ tầng: `docker compose ps` (Postgres/Redis/Kafka phải `Up`).
 2. Xem mục troubleshooting trong:
-   - [source_code/online_learning_client/FRONTEND_RUN_GUIDE.md](source_code/online_learning_client/FRONTEND_RUN_GUIDE.md)
+   - [source_code/client/FRONTEND_RUN_GUIDE.md](source_code/client/FRONTEND_RUN_GUIDE.md)
    - [source_code/servers/online_learning_core/BACKEND_RUN_GUIDE.md](source_code/servers/online_learning_core/BACKEND_RUN_GUIDE.md)
 3. Kiểm tra `.env` của backend có đủ biến (đặc biệt `JWT_SIGNER_KEY`).
 4. Kiểm tra logs trong terminal và browser console.
