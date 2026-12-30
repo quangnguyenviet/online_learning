@@ -66,13 +66,13 @@ File `application.properties` đọc các biến cấu hình qua placeholder `${
 | `STORAGE_PROVIDER` | `aws` hoặc `r2` — đi kèm `AWS_*` / `R2_*` tương ứng |
 | `FRONTEND_URL` | `http://localhost:3000` |
 | `REDIS_HOST`, `REDIS_PORT` | `localhost`, `6379` |
-| `DB_URL` | `jdbc:postgresql://localhost:5432/online_learning_db` (chỉ cần khi chạy bằng profile `prod`/mặc định; profile `dev` có sẵn DB local) |
+| `DB_URL` | `jdbc:postgresql://localhost:5432/online_learning_db` |
 | `DB_USERNAME`, `DB_PASSWORD` | `root`, `12345` |
 
-> Mẹo: profile **`dev`** (`application-dev.properties`) đã hard-code DB/Redis khớp với docker-compose, nên khi chạy dev chỉ cần `.env.development` có `JWT_SIGNER_KEY` + Zalopay + storage + `FRONTEND_URL` là đủ. **Luôn bật profile `dev` hoặc `prod`; chạy không có profile sẽ không có cấu hình `spring.datasource`.**
+> Mẹo: cả profile `dev` và `prod` đều **bắt buộc** đọc `DB_URL`/`DB_USERNAME`/`DB_PASSWORD` từ `.env` (không có fallback) — thiếu là app không start được. `.env.development` đã có sẵn giá trị mẫu khớp `docker-compose.yaml` (`root`/`12345`/`online_learning_db`), chỉ cần rà soát lại. Redis/OpenAPI dev dùng default của `application.properties` (`localhost`/`6379`, enabled). **Luôn bật profile `dev` hoặc `prod`; chạy không có profile sẽ không có cấu hình `spring.datasource`.**
 >
-> - `dev`: DB/Redis local theo docker-compose (`root` / `12345`, `online_learning_db`).
-> - `prod`: cần `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `REDIS_HOST`, `REDIS_PORT`.
+> - `dev`: cần `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` (mẫu sẵn khớp docker-compose); Redis dùng default local.
+> - `prod`: bắt buộc phải có `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `REDIS_HOST`, `REDIS_PORT` (không có fallback).
 
 ## 5. Cài đặt dependencies
 
