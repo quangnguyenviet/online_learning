@@ -28,9 +28,6 @@ public class ZaloPayController {
     private final ZaloPayService zaloPayService;
     private final RegisterService registerService;
 
-    @Value("${zalopay.endpoint}")
-    private String ZALOPAY_ENDPOINT;
-
     @Value("${zalopay.key2}")
     private String KEY_2;
 
