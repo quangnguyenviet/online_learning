@@ -1,4 +1,5 @@
-@import '../../../../_instructorTheme.scss';
+@use "sass:color";
+@use '../../../../_instructorTheme.scss' as *;
 
 /* ==========================================================================
    EDIT GENERAL - SCSS MODULE
@@ -176,7 +177,7 @@ textarea.formControl {
   }
 
   &:active {
-    background-color: darken($accent-hover, 5%);
+    background-color: color.adjust($accent-hover, $lightness: -5%);
     box-shadow: $btn-active-shadow;
     transform: translateY(0);
   }

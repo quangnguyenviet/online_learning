@@ -1,4 +1,5 @@
-@import '../../../../_instructorTheme.scss';
+@use "sass:color";
+@use '../../../../_instructorTheme.scss' as *;
 
 /* ==========================================================================
    VIEW DETAIL PAGE - SCSS MODULE
@@ -146,7 +147,7 @@
   justify-content: center;
   gap: 0.75rem;
   padding: 3rem 1.5rem;
-  background: linear-gradient(135deg, $bg-input-faint 0%, darken($bg-input-faint, 2%) 100%);
+  background: linear-gradient(135deg, $bg-input-faint 0%, color.adjust($bg-input-faint, $lightness: -2%) 100%);
   border: 2px dashed $border-light;
   color: $text-muted;
   min-height: 200px;
@@ -297,11 +298,11 @@
     color: $text-white;
 
     &:hover {
-      background-color: darken($success, 8%);
+      background-color: color.adjust($success, $lightness: -8%);
     }
 
     &:active {
-      background-color: darken($success, 12%);
+      background-color: color.adjust($success, $lightness: -12%);
     }
   }
 
@@ -310,11 +311,11 @@
     color: $text-white;
 
     &:hover {
-      background-color: darken($danger, 8%);
+      background-color: color.adjust($danger, $lightness: -8%);
     }
 
     &:active {
-      background-color: darken($danger, 12%);
+      background-color: color.adjust($danger, $lightness: -12%);
     }
   }
 }
@@ -613,8 +614,8 @@
     border: 1px solid $success;
 
     &:hover {
-      background-color: darken($success, 10%);
-      border-color: darken($success, 10%);
+      background-color: color.adjust($success, $lightness: -10%);
+      border-color: color.adjust($success, $lightness: -10%);
     }
   }
 
@@ -624,8 +625,8 @@
     border: 1px solid $danger;
 
     &:hover {
-      background-color: darken($danger, 10%);
-      border-color: darken($danger, 10%);
+      background-color: color.adjust($danger, $lightness: -10%);
+      border-color: color.adjust($danger, $lightness: -10%);
     }
   }
 }

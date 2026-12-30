@@ -1,4 +1,5 @@
 /* LessonList.module.scss */
+@use "sass:color";
 
 $bg: #f9fafb;
 $card-bg: #ffffff;
@@ -30,7 +31,7 @@ $shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
   &:hover {
     // transform: translateY(-1px);
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
-    border-color: lighten($border, 6%);
+    border-color: color.adjust($border, $lightness: 6%);
   }
 }
 
