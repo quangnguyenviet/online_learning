@@ -11,8 +11,11 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class StatisticResponse {
+    @Builder.Default
     private BigDecimal totalIncome = BigDecimal.ZERO;
+    @Builder.Default
     private long totalRegistrations = 0;
+    @Builder.Default
     private int totalCourses = 0;
     private List<CourseStatsResponse> courseStats;
 }

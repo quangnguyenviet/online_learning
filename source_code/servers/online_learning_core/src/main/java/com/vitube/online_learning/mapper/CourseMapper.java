@@ -8,9 +8,15 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
-@Mapper(componentModel = "spring", uses = {CategoryMapper.class, LessonMapper.class})
+@Mapper(componentModel = "spring", uses = {CategoryMapper.class, LessonMapper.class, RequireMapper.class, ObjectiveMapper.class})
 public interface CourseMapper {
 //    @Mapping(target = "numberOfLessons", source = "courseEntity")
+    @Mapping(target = "numberOfLessons", ignore = true)
+    @Mapping(target = "duration", ignore = true)
+    @Mapping(target = "totalDurationInSeconds", ignore = true)
+    @Mapping(target = "imageFile", ignore = true)
+    @Mapping(target = "categoryId", ignore = true)
+    @Mapping(target = "completionPercentage", ignore = true)
     CourseDTO toDto(Course courseEntity);
 
 //    default int mapOther(Course courseEntity) {
@@ -37,10 +43,23 @@ public interface CourseMapper {
 
     }
 
+    @Mapping(target = "instructor", ignore = true)
+    @Mapping(target = "registers", ignore = true)
+    @Mapping(target = "longDesc", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
     Course dtoToEntity(CourseDTO dto);
 
 
     @Mapping(target = "objectives", ignore = true)
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "imageUrl", ignore = true)
+    @Mapping(target = "instructor", ignore = true)
+    @Mapping(target = "registers", ignore = true)
+    @Mapping(target = "lessons", ignore = true)
+    @Mapping(target = "longDesc", ignore = true)
+    @Mapping(target = "requires", ignore = true)
+    @Mapping(target = "category", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
     Course createRequestToEntity(CourseCreattionRequest request);
 
 

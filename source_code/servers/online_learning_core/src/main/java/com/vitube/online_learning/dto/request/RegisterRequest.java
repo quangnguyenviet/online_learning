@@ -15,5 +15,6 @@ public class RegisterRequest {
     private String studentId;
     private String courseId;
     private float price;
+    @Builder.Default
     private Date registerDate = new Date();
 }

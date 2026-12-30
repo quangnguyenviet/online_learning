@@ -1,10 +1,12 @@
 package com.vitube.online_learning.dto.request;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.util.Date;
 
 @Data
+@EqualsAndHashCode(callSuper = true)
 public class UserRequest extends BaseRequest{
     private String email;
     private String password;
