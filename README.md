@@ -124,9 +124,9 @@ online_learning/
 ├── README.md
 ├── demoImages/
 └── source_code/
-    ├── client/                              # Frontend React (port 3000)
+    ├── client/                              # Frontend React + Vite (port 3000)
     │   ├── FRONTEND_RUN_GUIDE.md
-    │   ├── .env                             # REACT_APP_BASE_URL (tạo từ .env.example)
+    │   ├── .env.development / .env.production  # VITE_BASE_URL theo môi trường (Vite tự chọn)
     │   ├── package.json
     │   ├── public/
     │   └── src/
@@ -137,7 +137,7 @@ online_learning/
         ├── online_learning_core/           # API chính (port 8080, context-path /online_learning)
         │   ├── BACKEND_RUN_GUIDE.md
         │   ├── docker-compose.yaml          # PostgreSQL, Redis, Kafka, Kafka UI
-        │   ├── .env-example / .env          # Biến môi trường (JWT, DB, Redis, Zalopay, storage...)
+        │   ├── .env.example / .env.development / .env.production  # Biến môi trường theo môi trường (JWT, DB, Redis, Zalopay, storage...)
         │   ├── pom.xml
         │   └── src/
         ├── docs/                            # Thiết kế nghiệp vụ, ER, sequence
@@ -185,17 +185,20 @@ Tài liệu chi tiết: [BACKEND_RUN_GUIDE.md](source_code/servers/online_learni
 ```bash
 cd source_code/servers/online_learning_core
 
-# .env đã có sẵn trong repo với giá trị mặc định chạy local
+# Nếu chưa có .env.development: copy từ .env.example rồi điền giá trị
 # (chỉ cần sửa ffmpeg.path và các key storage/Zalopay nếu bạn dùng riêng)
-# Nạp .env rồi chạy với profile dev (DB/Redis đúng với docker-compose):
-powershell -Command "Get-Content .env | Where-Object { $_ -and ($_ -notmatch '^\s*#') } | ForEach-Object { $p = $_ -split '=',2; if ($p.Count -eq 2) { [System.Environment]::SetEnvironmentVariable($p[0].Trim(), $p[1].Trim(), 'Process') } }; mvn spring-boot:run -Dspring-boot.run.profiles=dev"
+# Spring Boot chỉ đọc đúng tên file ".env", nên dùng script để chọn đúng môi trường:
+cd ../../../..
+./scripts/use-env.ps1 -Service online_learning_core -Env development
+cd source_code/servers/online_learning_core
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
-> Nếu chưa có `.env` (bị gitignore khi clone lại): copy từ `.env-example`, điền `JWT_SIGNER_KEY` và các key khác, rồi tạo thêm `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `FRONTEND_URL`, `REDIS_HOST`, `REDIS_PORT` theo bảng trong BACKEND_RUN_GUIDE.
+> Nếu chưa có `.env.development` (bị gitignore khi clone lại): copy từ `.env.example`, điền `JWT_SIGNER_KEY` và các key khác, rồi tạo thêm `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `FRONTEND_URL`, `REDIS_HOST`, `REDIS_PORT` theo bảng trong BACKEND_RUN_GUIDE.
 >
 > ⚠️ `application.properties` (không kèm profile) **không khai báo `spring.datasource`**, nên luôn cần bật một profile:
 > - **`dev`** (khuyến nghị): DB/Redis đã khớp docker-compose, không cần thêm biến DB.
-> - **`prod`**: `--spring.profiles.active=prod` và cung cấp `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `REDIS_HOST`/`REDIS_PORT` qua `.env`/biến môi trường.
+> - **`prod`**: `--spring.profiles.active=prod` và dùng `.env.production` (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `REDIS_HOST`/`REDIS_PORT`).
 
 - Backend: `http://localhost:8080/online_learning`
 - Swagger UI: `http://localhost:8080/online_learning/swagger-ui/index.html`
@@ -207,9 +210,8 @@ powershell -Command "Get-Content .env | Where-Object { $_ -and ($_ -notmatch '^\
 cd source_code/servers/eureka-server && mvn spring-boot:run        # http://localhost:8761
 
 # Notification (email qua Kafka)
-# Đặt thêm SPRING_MAIL_USERNAME / SPRING_MAIL_PASSWORD trước khi chạy
-# (thư mục này không có file .env, nên phải set biến trong shell):
-$env:SPRING_MAIL_USERNAME="you@gmail.com"; $env:SPRING_MAIL_PASSWORD="app-password"
+# Copy .env.example -> .env.development, điền SPRING_MAIL_USERNAME / SPRING_MAIL_PASSWORD, rồi:
+./scripts/use-env.ps1 -Service notification -Env development
 cd source_code/servers/services/notification; mvn spring-boot:run
 ```
 
@@ -220,8 +222,8 @@ Tài liệu chi tiết: [FRONTEND_RUN_GUIDE.md](source_code/client/FRONTEND_RUN_
 ```bash
 cd source_code/client
 
-# Tạo file .env (bị gitignore):
-#   REACT_APP_BASE_URL=http://localhost:8080/online_learning
+# Tạo file .env.development (bị gitignore, Vite tự đọc khi chạy "npm start"):
+#   VITE_BASE_URL=http://localhost:8080/online_learning
 npm install
 npm start
 ```
@@ -238,6 +240,8 @@ cd source_code/servers/online_learning_core
 mvn test
 
 # Build production
+./scripts/use-env.ps1 -Service online_learning_core -Env production
+cd source_code/servers/online_learning_core
 mvn clean package -DskipTests
 java -jar target/online_learning-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod
 ```
@@ -260,7 +264,7 @@ Nếu gặp vấn đề khi cài đặt hoặc chạy dự án:
 2. Xem mục troubleshooting trong:
    - [source_code/client/FRONTEND_RUN_GUIDE.md](source_code/client/FRONTEND_RUN_GUIDE.md)
    - [source_code/servers/online_learning_core/BACKEND_RUN_GUIDE.md](source_code/servers/online_learning_core/BACKEND_RUN_GUIDE.md)
-3. Kiểm tra `.env` của backend có đủ biến (đặc biệt `JWT_SIGNER_KEY`).
+3. Kiểm tra `.env.development`/`.env.production` của backend có đủ biến (đặc biệt `JWT_SIGNER_KEY`), và đã chạy `scripts/use-env.ps1` để tạo `.env`.
 4. Kiểm tra logs trong terminal và browser console.
 
 ---

@@ -44,12 +44,13 @@ ffmpeg.path=D:\\download\\ffmpeg-master-latest-win64-gpl-shared\\bin\\ffprobe.ex
 
 Kiểm tra nhanh: chạy `ffprobe -version` trong terminal (thêm thư mục `bin` của FFmpeg vào PATH).
 
-## 4. Cấu hình môi trường (`.env`)
+## 4. Cấu hình môi trường (`.env.development` / `.env.production`)
 
-File `application.properties` đọc các biến cấu hình qua placeholder `${...}`, nên bạn cần tạo file `.env` trong thư mục `online_learning_core/`:
+File `application.properties` đọc các biến cấu hình qua placeholder `${...}`, nhưng Spring Boot chỉ nạp đúng 1 file tên cố định là `.env`. Dự án tách theo môi trường bằng 2 file, và dùng script `scripts/use-env.ps1` để copy file đúng môi trường thành `.env` trước khi chạy:
 
-1. Copy file `.env-example` → `.env` (`.env` đã được gitignore; `.env-example` có trong repo với giá trị mẫu).
-2. Điền tối thiểu các biến sau (`.env` mẫu trong repo đã có sẵn cho chạy local, chỉ cần rà soát lại):
+1. Copy file `.env.example` → `.env.development` (cả 2 đều nằm trong `online_learning_core/`; `.env.development`/`.env.production` đã gitignore, chỉ `.env.example` có trong repo).
+2. Chạy `./scripts/use-env.ps1 -Service online_learning_core -Env development` (từ thư mục gốc repo) để tạo `.env` từ `.env.development`.
+3. Điền tối thiểu các biến sau trong `.env.development` (giá trị mẫu cho local, chỉ cần rà soát lại):
 
 | Biến | Giá trị chạy local với docker-compose |
 | :--- | :--- |
@@ -61,7 +62,7 @@ File `application.properties` đọc các biến cấu hình qua placeholder `${
 | `DB_URL` | `jdbc:postgresql://localhost:5432/online_learning_db` (chỉ cần khi chạy bằng profile `prod`/mặc định; profile `dev` có sẵn DB local) |
 | `DB_USERNAME`, `DB_PASSWORD` | `root`, `12345` |
 
-> Mẹo: profile **`dev`** (`application-dev.properties`) đã hard-code DB/Redis khớp với docker-compose, nên khi chạy dev chỉ cần `.env` có `JWT_SIGNER_KEY` + Zalopay + storage + `FRONTEND_URL` là đủ. **Luôn bật profile `dev` hoặc `prod`; chạy không có profile sẽ không có cấu hình `spring.datasource`.**
+> Mẹo: profile **`dev`** (`application-dev.properties`) đã hard-code DB/Redis khớp với docker-compose, nên khi chạy dev chỉ cần `.env.development` có `JWT_SIGNER_KEY` + Zalopay + storage + `FRONTEND_URL` là đủ. **Luôn bật profile `dev` hoặc `prod`; chạy không có profile sẽ không có cấu hình `spring.datasource`.**
 >
 > - `dev`: DB/Redis local theo docker-compose (`root` / `12345`, `online_learning_db`).
 > - `prod`: cần `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `REDIS_HOST`, `REDIS_PORT`.
@@ -77,27 +78,20 @@ mvn clean install
 
 ### Cách 1: Dòng lệnh (Terminal)
 
-Nạp `.env` vào biến môi trường của tiến trình rồi chạy (PowerShell):
+Tạo file `.env` đúng môi trường rồi chạy (PowerShell, từ thư mục gốc repo):
 
 ```powershell
-Get-Content .env | Where-Object { $_ -and ($_ -notmatch '^\s*#') } | ForEach-Object { $p = $_ -split '=',2; if ($p.Count -eq 2) { [System.Environment]::SetEnvironmentVariable($p[0].Trim(), $p[1].Trim(), 'Process') } }
+./scripts/use-env.ps1 -Service online_learning_core -Env development
+cd source_code/servers/online_learning_core
 mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
-Trên Windows CMD:
-
-```cmd
-for /f "usebackq tokens=1* delims==" %a in (".env") do set "%a=%b"
-mvn spring-boot:run -Dspring-boot.run.profiles=dev
-```
-
-> Lệnh `for` trên CMD chỉ ổn với giá trị không chứa ký tự đặc biệt; nếu `.env` có giá trị phức tạp, dùng PowerShell.
-
-Chạy jar (production):
+Chạy jar (production — dùng `.env.production` thay vì `.env.development`):
 
 ```powershell
+./scripts/use-env.ps1 -Service online_learning_core -Env production
+cd source_code/servers/online_learning_core
 mvn clean package -DskipTests
-# (nạp .env như trên, hoặc set biến thủ công)
 java -jar target/online_learning-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod
 ```
 
@@ -105,7 +99,7 @@ java -jar target/online_learning-0.0.1-SNAPSHOT.jar --spring.profiles.active=pro
 
 1. Mở Main Class: `src/main/java/com/vitube/online_learning/OnlineLearningApplication.java`.
 2. Thêm **Active profiles**: `dev` (Run Configuration → Active profiles).
-3. Với biến trong `.env`, có thể dùng plugin **EnvFile** trỏ tới file `.env`, hoặc paste từng `KEY=VALUE` vào **Environment variables**.
+3. Chạy `./scripts/use-env.ps1 -Service online_learning_core -Env development` trước, hoặc dùng plugin **EnvFile** trỏ tới `.env.development`, hoặc paste từng `KEY=VALUE` vào **Environment variables**.
 4. Nhấn **Run**.
 
 ### Cách 3 (tuỳ chọn): các microservice khác
@@ -140,4 +134,4 @@ mvn test
 | `Access denied for user` | Sai user/pass PostgreSQL — đối chiếu với docker-compose (`root`/`12345`) |
 | Backend chờ Eureka / không register được | Chạy `eureka-server` (port 8761) trước, hoặc bỏ qua nếu không cần discovery |
 | Flyway báo lỗi migration | Thường do DB cũ không khớp lịch sử — xoá volume `pgdata` và tạo lại (chỉ dev): `docker compose down -v && docker compose up -d` |
-| `jwt.signerKey` rỗng / auth lỗi | Chưa nạp `.env` — `JWT_SIGNER_KEY` bắt buộc có giá trị |
+| `jwt.signerKey` rỗng / auth lỗi | Chưa chạy `scripts/use-env.ps1` để tạo `.env` — `JWT_SIGNER_KEY` bắt buộc có giá trị |

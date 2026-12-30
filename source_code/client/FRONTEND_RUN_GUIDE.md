@@ -53,15 +53,15 @@ yarn install
 
 ## ⚙️ Cấu Hình Môi Trường
 
-### File `.env`
-Tạo file `.env` **trong thư mục client** (`source_code/client/`) với nội dung sau:
+### File `.env.development` / `.env.production`
+Vite tự động chọn file theo lệnh chạy: `npm run dev` đọc `.env.development`, `npm run build` đọc `.env.production`. Tạo file tương ứng **trong thư mục client** (`source_code/client/`):
 
 ```env
 # URL của Backend API (bao gồm context-path /online_learning)
 VITE_BASE_URL=http://localhost:8080/online_learning
 ```
 
-> Lưu ý: `.env` đã được gitignore nên mỗi máy cần tạo lại. Nếu clone từ repo mà chưa có `.env`, frontend sẽ không có `VITE_BASE_URL` và có thể bị lỗi CORS / kết nối — hãy kiểm tra file này trước khi chạy.
+> Lưu ý: `.env.development`/`.env.production` đã được gitignore nên mỗi máy cần tạo lại. Nếu clone từ repo mà chưa có file này, frontend sẽ không có `VITE_BASE_URL` và có thể bị lỗi CORS / kết nối — hãy kiểm tra file này trước khi chạy.
 
 > Biến env ở Vite dùng prefix **`VITE_`** (khác CRA dùng `REACT_APP_`). Truy cập trong code bằng `import.meta.env.VITE_BASE_URL` thay vì `process.env.REACT_APP_BASE_URL`.
 

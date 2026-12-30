@@ -4,8 +4,10 @@
 *.log
 *.pyc
 *.pyo
+*.db
 *.env
-.env.local
+.env.*
+!.env.example
 .DS_Store
 node_modules/
 dist/
@@ -40,53 +42,6 @@ media/
 *.swp
 *.swo
 
-# MySQL
-
-*.db
-# General
-*.log
-*.pyc
-*.pyo
-*.env
-.env.local
-.DS_Store
-node_modules/
-dist/
-build/
-
-# Python / Django
-__pycache__/
-db.sqlite3
-venv/
-staticfiles/
-media/
-
-# React
-/.next/
-/.cache/
-
-# Java / Spring Boot
-*.class
-*.war
-*.jar
-*.iml
-/target/
-/.idea/
-# Maven Wrapper: keep the wrapper metadata so ./mvnw works on a fresh clone
-**/.mvn/*
-!**/.mvn/wrapper/
-!**/.mvn/wrapper/maven-wrapper.properties
-
-# IDE / Editor specific
-.vscode/
-*.swp
-*.swo
-
-# MySQL
-
-
 plan/
 finalReport/
 weeklyReport/
-
- 
