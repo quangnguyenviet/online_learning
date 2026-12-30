@@ -63,7 +63,7 @@ File `application.properties` đọc các biến cấu hình qua placeholder `${
 | :--- | :--- |
 | `JWT_SIGNER_KEY` | Chuỗi secret ≥ 32 ký tự (mẫu trong repo dùng được cho dev) |
 | `ZALOPAY_*` | Giữ nguyên nếu dùng sandbox (có sẵn) |
-| `STORAGE_PROVIDER` | `s3` hoặc `r2` — đi kèm `AWS_*` / `R2_*` tương ứng |
+| `STORAGE_PROVIDER` | `aws` hoặc `r2` — đi kèm `AWS_*` / `R2_*` tương ứng |
 | `FRONTEND_URL` | `http://localhost:3000` |
 | `REDIS_HOST`, `REDIS_PORT` | `localhost`, `6379` |
 | `DB_URL` | `jdbc:postgresql://localhost:5432/online_learning_db` (chỉ cần khi chạy bằng profile `prod`/mặc định; profile `dev` có sẵn DB local) |
