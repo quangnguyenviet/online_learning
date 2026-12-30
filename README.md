@@ -223,10 +223,10 @@ Tài liệu chi tiết: [FRONTEND_RUN_GUIDE.md](source_code/client/FRONTEND_RUN_
 ```bash
 cd source_code/client
 
-# Tạo file .env.development (bị gitignore, Vite tự đọc khi chạy "npm start"):
+# Tạo file .env.development (bị gitignore, Vite tự đọc khi chạy "npm run dev"):
 #   VITE_BASE_URL=http://localhost:8080/online_learning
 npm install
-npm start
+npm run dev
 ```
 
 Truy cập **http://localhost:3000**.
