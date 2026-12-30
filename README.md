@@ -182,12 +182,13 @@ Kiểm tra: `docker compose ps`.
 
 Tài liệu chi tiết: [BACKEND_RUN_GUIDE.md](source_code/servers/online_learning_core/BACKEND_RUN_GUIDE.md)
 
+> Lệnh `scripts/use-env.*` dùng để copy đúng file `.env.<môi trường>` thành `.env` (Spring Boot chỉ đọc tên file cố định `.env`). Dùng `use-env.ps1` trên Windows/PowerShell hoặc `use-env.sh` trên Git Bash/WSL/Linux/Mac — cú pháp tương đương: `./scripts/use-env.ps1 -Service <service> -Env <env>` hoặc `./scripts/use-env.sh <service> <env>`.
+
 ```bash
 cd source_code/servers/online_learning_core
 
 # Nếu chưa có .env.development: copy từ .env.example rồi điền giá trị
 # (chỉ cần sửa ffmpeg.path và các key storage/Zalopay nếu bạn dùng riêng)
-# Spring Boot chỉ đọc đúng tên file ".env", nên dùng script để chọn đúng môi trường:
 cd ../../../..
 ./scripts/use-env.ps1 -Service online_learning_core -Env development
 cd source_code/servers/online_learning_core

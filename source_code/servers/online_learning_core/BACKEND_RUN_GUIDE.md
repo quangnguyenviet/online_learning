@@ -46,10 +46,17 @@ Kiểm tra nhanh: chạy `ffprobe -version` trong terminal (thêm thư mục `bi
 
 ## 4. Cấu hình môi trường (`.env.development` / `.env.production`)
 
-File `application.properties` đọc các biến cấu hình qua placeholder `${...}`, nhưng Spring Boot chỉ nạp đúng 1 file tên cố định là `.env`. Dự án tách theo môi trường bằng 2 file, và dùng script `scripts/use-env.ps1` để copy file đúng môi trường thành `.env` trước khi chạy:
+File `application.properties` đọc các biến cấu hình qua placeholder `${...}`, nhưng Spring Boot chỉ nạp đúng 1 file tên cố định là `.env`. Dự án tách theo môi trường bằng 2 file, và dùng script `scripts/use-env.ps1` (Windows/PowerShell) hoặc `scripts/use-env.sh` (Git Bash/WSL/Linux/Mac) để copy file đúng môi trường thành `.env` trước khi chạy:
 
 1. Copy file `.env.example` → `.env.development` (cả 2 đều nằm trong `online_learning_core/`; `.env.development`/`.env.production` đã gitignore, chỉ `.env.example` có trong repo).
-2. Chạy `./scripts/use-env.ps1 -Service online_learning_core -Env development` (từ thư mục gốc repo) để tạo `.env` từ `.env.development`.
+2. Chạy (từ thư mục gốc repo) để tạo `.env` từ `.env.development`:
+   ```powershell
+   ./scripts/use-env.ps1 -Service online_learning_core -Env development
+   ```
+   hoặc trên bash:
+   ```bash
+   ./scripts/use-env.sh online_learning_core development
+   ```
 3. Điền tối thiểu các biến sau trong `.env.development` (giá trị mẫu cho local, chỉ cần rà soát lại):
 
 | Biến | Giá trị chạy local với docker-compose |
