@@ -179,8 +179,10 @@ Giống hệt bước 5 Cách A của [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.m
 cd source_code/client
 npm install && npm run build
 npm install -g serve
-serve -s build -l 3000
+serve -s dist -l 3000
 ```
+
+> Frontend build bằng Vite, output nằm ở `dist` (không phải `build`) — `serve -s build` sẽ 404 vì thư mục đó không tồn tại.
 
 Đảm bảo `config.yml` ở bước 5 có rule `quangnv.click → http://localhost:3000`. Muốn chạy nền lâu dài, dùng `pm2` hoặc chạy `serve` như Windows Service/systemd service riêng.
 
