@@ -28,12 +28,14 @@ sudo usermod -aG docker $USER
 docker compose version
 ```
 
-Trỏ DNS domain về IP VPS:
+Trỏ DNS domain về IP VPS — vào trang quản lý DNS nơi mua domain (ví dụ domain `quangnv.click`), tạo các bản ghi A sau:
 
 | Record | Host | Value |
 | :--- | :--- | :--- |
-| A | `api.yourdomain.com` | IP VPS (backend) |
-| A | `yourdomain.com` / `www` | IP VPS hoặc IP Vercel (frontend, nếu serve riêng) |
+| A | `api.quangnv.click` (Name/Host: `api`) | IP VPS (backend) |
+| A | `quangnv.click` / `www` (Name/Host: `@` / `www`) | IP VPS hoặc IP Vercel (frontend, nếu serve riêng) |
+
+> Đợi DNS trỏ xong (có thể mất vài phút đến vài giờ tuỳ nhà cung cấp) rồi mới chạy Certbot ở bước 4, nếu không bước xin SSL sẽ báo lỗi verify thất bại.
 
 ---
 
@@ -82,12 +84,14 @@ Cài Nginx trên VPS (ngoài container, hoặc thêm container Nginx riêng):
 sudo apt install nginx certbot python3-certbot-nginx -y
 ```
 
-Tạo config `/etc/nginx/sites-available/api.yourdomain.com`:
+> Trước bước này, đảm bảo bản ghi A `api.quangnv.click` đã trỏ đúng IP VPS và đã kịp lan truyền (dùng `dig api.quangnv.click` hoặc `nslookup api.quangnv.click` để kiểm tra) — Certbot cần tự verify quyền sở hữu domain qua HTTP nên nếu DNS chưa trỏ đúng, lệnh `certbot` bên dưới sẽ thất bại.
+
+Tạo config `/etc/nginx/sites-available/api.quangnv.click`:
 
 ```nginx
 server {
     listen 80;
-    server_name api.yourdomain.com;
+    server_name api.quangnv.click;
 
     location / {
         proxy_pass http://127.0.0.1:8080;
@@ -100,16 +104,16 @@ server {
 ```
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/api.yourdomain.com /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/api.quangnv.click /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d api.yourdomain.com
+sudo certbot --nginx -d api.quangnv.click
 ```
 
-Certbot tự cấu hình HTTPS và tự gia hạn cert. Sau bước này: `https://api.yourdomain.com/online_learning` phải hoạt động.
+Certbot tự cấu hình HTTPS và tự gia hạn cert. Sau bước này: `https://api.quangnv.click/online_learning` phải hoạt động.
 
 Cập nhật lại:
 - `FRONTEND_URL` trong `.env` backend → domain frontend thật (dùng cho CORS, email link...).
-- Callback URL Zalopay trong cấu hình backend → `https://api.yourdomain.com/online_learning/...`.
+- Callback URL Zalopay trong cấu hình backend → `https://api.quangnv.click/online_learning/...`.
 
 ---
 
@@ -121,18 +125,18 @@ Cập nhật lại:
 cd source_code/client
 ```
 
-- Điền `.env.production` (đã có sẵn placeholder): `VITE_BASE_URL=https://api.yourdomain.com/online_learning`
+- Điền `.env.production` (đã có sẵn placeholder): `VITE_BASE_URL=https://api.quangnv.click/online_learning`
 - Connect repo với Vercel/Netlify, set build command `npm run build`, output `build/`.
-- Set domain `yourdomain.com` trỏ vào Vercel/Netlify theo hướng dẫn DNS của họ.
+- Set domain `quangnv.click` trỏ vào Vercel/Netlify theo hướng dẫn DNS của họ (thường là CNAME/A record riêng, khác với bản ghi A ở bước 1 — làm theo hướng dẫn cụ thể Vercel/Netlify hiển thị).
 
 ### Cách B — Serve static ngay trên VPS bằng Nginx
 
 ```bash
 npm install && npm run build
-sudo cp -r build/* /var/www/yourdomain.com/
+sudo cp -r build/* /var/www/quangnv.click/
 ```
 
-Thêm 1 server block Nginx khác trỏ `root /var/www/yourdomain.com;` cho domain gốc, rồi `certbot --nginx -d yourdomain.com`.
+Thêm 1 server block Nginx khác trỏ `root /var/www/quangnv.click;` cho domain gốc, rồi `certbot --nginx -d quangnv.click`.
 
 ---
 
