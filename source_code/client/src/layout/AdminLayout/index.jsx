@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { FaUsers, FaBook, FaMoneyBill, FaChartBar, FaSignOutAlt } from "react-icons/fa";
+import { FaUsers, FaBook, FaMoneyBill, FaChartBar, FaSignOutAlt, FaTags } from "react-icons/fa";
 import "./style.scss";
 
 export default function AdminLayout() {
@@ -12,6 +12,7 @@ export default function AdminLayout() {
         <ul className="nav-list">
           <li><NavLink to="/admin/users"><FaUsers /> Người dùng</NavLink></li>
           <li><NavLink to="/admin/courses"><FaBook /> Khóa học</NavLink></li>
+          <li><NavLink to="/admin/categories"><FaTags /> Danh mục</NavLink></li>
           <li><NavLink to="/admin/payments"><FaMoneyBill /> Thanh toán</NavLink></li>
           <li><NavLink to="/admin/reports"><FaChartBar /> Báo cáo</NavLink></li>
           <li><NavLink to="/logout"><FaSignOutAlt /> Đăng xuất</NavLink></li>

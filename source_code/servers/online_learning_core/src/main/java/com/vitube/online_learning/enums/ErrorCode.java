@@ -55,7 +55,22 @@ public enum ErrorCode {
      */
     ROLE_NOT_FOUND(1009, "Role is not found", HttpStatus.BAD_REQUEST),
     NOT_FOUND(1010, "Resource not found", HttpStatus.NOT_FOUND),
-    FORBIDDEN(1011, "You don't have permission to access this resource", HttpStatus.FORBIDDEN)
+    FORBIDDEN(1011, "You don't have permission to access this resource", HttpStatus.FORBIDDEN),
+
+    /**
+     * Lỗi: Danh mục không tồn tại.
+     */
+    CATEGORY_NOT_FOUND(1012, "Category is not found", HttpStatus.NOT_FOUND),
+
+    /**
+     * Lỗi: Tên danh mục đã tồn tại.
+     */
+    CATEGORY_NAME_EXISTED(1013, "Category name already exists", HttpStatus.BAD_REQUEST),
+
+    /**
+     * Lỗi: Không thể xoá danh mục đang được khóa học sử dụng.
+     */
+    CATEGORY_IN_USE(1014, "Category is in use by existing courses", HttpStatus.BAD_REQUEST)
     ;
 
     /**

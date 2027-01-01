@@ -37,4 +37,26 @@ public class CategoryController {
     public ApiResponse<?> getAllCategories() {
         return categoryService.getAllCategories();
     }
+
+    @Operation(summary = "Update a category", description = "Admin only. Updates an existing course category.")
+    @ApiResponses(value = {
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Category updated successfully"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Forbidden - Admin access required", content = @Content)
+    })
+    @PreAuthorize("hasAuthority('SCOPE_ADMIN')")
+    @PutMapping("/{id}")
+    public ApiResponse<?> updateCategory(@PathVariable int id, @RequestBody CategoryDTO request) {
+        return categoryService.updateCategory(id, request);
+    }
+
+    @Operation(summary = "Delete a category", description = "Admin only. Deletes a course category that is not in use.")
+    @ApiResponses(value = {
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Category deleted successfully"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Forbidden - Admin access required", content = @Content)
+    })
+    @PreAuthorize("hasAuthority('SCOPE_ADMIN')")
+    @DeleteMapping("/{id}")
+    public ApiResponse<?> deleteCategory(@PathVariable int id) {
+        return categoryService.deleteCategory(id);
+    }
 }

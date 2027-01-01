@@ -1,0 +1,146 @@
+.category-page {
+  max-width: 1100px;
+  margin: 32px auto 0 auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+  padding: 32px 24px 24px 24px;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.page-title {
+  color: #00509e;
+  font-size: 2em;
+  font-weight: 600;
+  margin: 0;
+  i { margin-right: 8px; }
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.styled-table th, .styled-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #e0e6f0;
+  text-align: left;
+}
+
+.styled-table th {
+  background: #f0f4fa;
+  color: #00509e;
+  font-weight: 600;
+}
+
+.styled-table tr:hover {
+  background: #f6faff;
+}
+
+.empty-row {
+  text-align: center;
+  color: #888;
+}
+
+.btn {
+  padding: 7px 18px;
+  border-radius: 5px;
+  border: none;
+  font-size: 1em;
+  cursor: pointer;
+  margin: 2px 4px 2px 0;
+  transition: background 0.2s, color 0.2s;
+
+  &.btn-primary {
+    background: #00509e;
+    color: #fff;
+    &:hover { background: #003f7e; }
+  }
+
+  &.btn-info {
+    background: #17a2b8;
+    color: #fff;
+    &:hover { background: #117a8b; }
+  }
+
+  &.btn-danger {
+    background: #dc3545;
+    color: #fff;
+    &:hover { background: #b02a37; }
+  }
+}
+
+.category-modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-modal {
+  background: #fff;
+  border-radius: 10px;
+  padding: 28px 28px 20px 28px;
+  min-width: 360px;
+  max-width: 95vw;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.13);
+  animation: modalShow 0.2s;
+
+  h3 {
+    margin-top: 0;
+    color: #00509e;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 500;
+    color: #333;
+  }
+
+  input, textarea {
+    padding: 8px 10px;
+    border-radius: 5px;
+    border: 1px solid #b7c6d9;
+    font-size: 1em;
+    font-family: inherit;
+    resize: vertical;
+  }
+}
+
+@keyframes modalShow {
+  from { transform: translateY(-40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.category-modal-actions {
+  margin-top: 6px;
+  text-align: right;
+
+  .btn {
+    min-width: 90px;
+  }
+}

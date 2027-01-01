@@ -28,6 +28,7 @@ import Signup from "@/pages/student/SignUp/SignUp";
 import SignupInstructor from "@/pages/instructor/SignUp/SignUp";
 import Logout from "@/components/Logout";
 import AddNewCourse from "@/pages/instructor/Courses/AddNewCourse/AddNewCourse";
+import Category from "@/pages/admin/Category";
 const ROUTES = [
     {
         element: <StudentLayout />,
@@ -133,6 +134,10 @@ const ROUTES = [
             {
                 path: "payments",
                 element: <InstructorPayment />
+            },
+            {
+                path: "categories",
+                element: <Category />
             }
         ]
     },
