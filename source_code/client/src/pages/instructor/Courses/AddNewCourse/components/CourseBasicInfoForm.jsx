@@ -30,8 +30,8 @@ export default function CourseBasicInfoForm({
             <div className={styles.row}>
                 <section className={styles.section}>
                     <label>Danh Mục</label>
-                    <select name="categoryId">
-                        <option value={""}>Chọn danh mục</option>
+                    <select name="categoryId" required defaultValue="">
+                        <option value={""} disabled>Chọn danh mục</option>
                         {categories.map((category) => (
                             <option key={category.id} value={category.id}>
                                 {category.name}
@@ -41,8 +41,8 @@ export default function CourseBasicInfoForm({
                 </section>
                 <section name="level" className={styles.section}>
                     <label>Mức Độ Khó</label>
-                    <select name="level">
-                        <option value={""}>Chọn mức độ</option>
+                    <select name="level" required defaultValue="">
+                        <option value={""} disabled>Chọn mức độ</option>
                         <option value="BEGINNER">Người Mới Bắt Đầu</option>
                         <option value="INTERMEDIATE">Trung Bình</option>
                         <option value="ADVANCED">Nâng Cao</option>
