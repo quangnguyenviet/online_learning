@@ -13,7 +13,7 @@ Quy trình triển khai dự án lên môi trường production bằng 1 VPS + D
 | Domain | 1 domain đã mua, trỏ được DNS A record |
 | Docker & Docker Compose | cài sẵn trên VPS |
 
-> Lý do bắt buộc có domain + HTTPS: ZaloPay yêu cầu callback URL (`callback_url`) phải là HTTPS public để gửi kết quả thanh toán về server.
+> Lý do bắt buộc có domain + HTTPS: SePay yêu cầu Webhook URL phải là HTTPS public để gửi kết quả đối soát giao dịch về server.
 
 ---
 

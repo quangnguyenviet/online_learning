@@ -22,7 +22,7 @@ Sau khi hoàn thành, có thể mô tả dự án là:
 
 ### 1. Payment workflow đáng tin cậy
 
-Hiện tại dự án đã tích hợp ZaloPay. Cần nâng cấp phần thanh toán để xử lý các trường hợp webhook trùng, frontend bị đóng sau khi thanh toán và request retry.
+Hiện tại dự án đã tích hợp SePay (VietQR + webhook đối soát). Cần nâng cấp phần thanh toán để xử lý các trường hợp webhook trùng, frontend bị đóng sau khi thanh toán và request retry.
 
 #### Payment state machine
 
@@ -52,9 +52,9 @@ User tạo order
     ↓
 Payment = PENDING
     ↓
-User thanh toán tại ZaloPay
+User quét mã VietQR và chuyển khoản
     ↓
-ZaloPay gửi webhook
+SePay gửi webhook
     ↓
 Validate signature + amount + order
     ↓

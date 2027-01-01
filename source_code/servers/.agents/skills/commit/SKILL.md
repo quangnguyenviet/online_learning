@@ -40,11 +40,11 @@ Dựa theo **Conventional Commits**, chọn một "type" phù hợp nhất:
 
 **Ví dụ kết quả mong đợi:**
 ```bash
-git commit -m "feat(payment): integrate ZaloPay callback logic
+git commit -m "feat(payment): integrate SePay webhook logic
 
-- Added HMAC validation for ZaloPay webhook
+- Added Authorization header validation for SePay webhook
 - Triggered Kafka EnrollmentEvent on success
-- Handled invalid MAC scenarios"
+- Handled unmatched order/amount scenarios"
 ```
 
 ### 5. Thông báo hoàn tất

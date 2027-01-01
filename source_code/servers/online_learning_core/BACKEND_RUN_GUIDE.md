@@ -62,7 +62,7 @@ File `application.properties` đọc các biến cấu hình qua placeholder `${
 | Biến | Giá trị chạy local với docker-compose |
 | :--- | :--- |
 | `JWT_SIGNER_KEY` | Chuỗi secret ≥ 32 ký tự (mẫu trong repo dùng được cho dev) |
-| `ZALOPAY_*` | Giữ nguyên nếu dùng sandbox (có sẵn) |
+| `SEPAY_*` | Cấu hình tài khoản/API key SePay dùng cho webhook đối soát |
 | `STORAGE_PROVIDER` | `aws` hoặc `r2` — đi kèm `AWS_*` / `R2_*` tương ứng |
 | `FRONTEND_URL` | `http://localhost:3000` |
 | `REDIS_HOST`, `REDIS_PORT` | `localhost`, `6379` |

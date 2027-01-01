@@ -18,7 +18,7 @@ Người dùng yêu cầu: "Tạo sơ đồ tuần tự cho API X", "Vẽ sequen
   - Hàm có kiểm tra điều kiện (if/else) không? (Sẽ dùng khối `alt` hoặc `opt` trong Mermaid).
   - Hàm có gọi đến Repository (Database) không? 
   - Có phát sinh ngoại lệ (Exception) nào không?
-  - Có gọi sang các hệ thống bên ngoài (Kafka, Gửi Mail, API bên thứ 3 như ZaloPay) không?
+  - Có gọi sang các hệ thống bên ngoài (Kafka, Gửi Mail, webhook bên thứ 3 như SePay) không?
 - Mở file Repository (nếu cần thiết) để xác định việc thao tác với Database.
 
 ### 3. Sinh mã Mermaid

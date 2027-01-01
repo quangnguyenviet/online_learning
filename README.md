@@ -84,7 +84,7 @@ Nền tảng học trực tuyến cho phép **Giảng viên** tạo và quản l
 - ✅ Tìm kiếm và khám phá khóa học
 - ✅ Đăng ký khóa học
 - ✅ Theo dõi tiến độ học
-- ✅ Thanh toán qua ZaloPay
+- ✅ Thanh toán qua SePay (VietQR)
 
 ### 🛡️ Hệ Thống & Bảo Mật
 - ✅ Đăng ký/đăng nhập
@@ -108,7 +108,7 @@ Nền tảng học trực tuyến cho phép **Giảng viên** tạo và quản l
 - React.js (CRA, port 3000)
 - SCSS/SASS, Redux, Axios
 - Firebase (lưu trữ)
-- ZaloPay (thanh toán)
+- SePay (thanh toán qua VietQR)
 
 ### Hạ tầng local
 - Docker Compose: PostgreSQL, Redis, Kafka (+ Zookeeper), Kafka UI

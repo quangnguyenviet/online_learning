@@ -70,7 +70,17 @@ public enum ErrorCode {
     /**
      * Lỗi: Không thể xoá danh mục đang được khóa học sử dụng.
      */
-    CATEGORY_IN_USE(1014, "Category is in use by existing courses", HttpStatus.BAD_REQUEST)
+    CATEGORY_IN_USE(1014, "Category is in use by existing courses", HttpStatus.BAD_REQUEST),
+
+    /**
+     * Lỗi: Không tìm thấy đơn hàng thanh toán.
+     */
+    ORDER_NOT_FOUND(1015, "Order is not found", HttpStatus.NOT_FOUND),
+
+    /**
+     * Lỗi: Webhook xác thực thất bại.
+     */
+    INVALID_WEBHOOK_SIGNATURE(1016, "Invalid webhook signature", HttpStatus.UNAUTHORIZED)
     ;
 
     /**

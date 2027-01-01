@@ -1,32 +1,57 @@
-import { use, useEffect, useState } from "react";
-import GoToCourseBtn from "../../../../components/GoToCourseBtn";
-import ZalopayApi from "@/service/apis/ZalopayApi";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import SePayApi from "@/service/apis/SePayApi";
 import RegisterApi from "@/service/apis/RegisterApi";
 import styles from "./RegisterBtn.module.scss";
+
+const POLL_INTERVAL_MS = 3000;
 
 export default function RegisterBtn(props) {
     const [loading, setLoading] = useState(false);
     const [isRegistered, setIsRegistered] = useState(false); // state kiểm tra đăng ký
     const [orderError, setOrderError] = useState("");
     const [creatingOrder, setCreatingOrder] = useState(false);
-    const nav = useNavigate();
+    const [order, setOrder] = useState(null); // { orderCode, qrUrl, amount }
+    const pollRef = useRef(null);
 
     const { course } = props;
 
-    const createZaloPayOrder = async () => {
+    const stopPolling = () => {
+        if (pollRef.current) {
+            clearInterval(pollRef.current);
+            pollRef.current = null;
+        }
+    };
+
+    const startPolling = (orderCode) => {
+        stopPolling();
+        pollRef.current = setInterval(async () => {
+            try {
+                const { data } = await SePayApi.getStatus(orderCode);
+                if (data?.status === "PAID") {
+                    stopPolling();
+                    setOrder(null);
+                    setIsRegistered(true);
+                }
+            } catch (error) {
+                console.error("Error polling SePay order status:", error);
+            }
+        }, POLL_INTERVAL_MS);
+    };
+
+    const createSePayOrder = async () => {
         if (!course?.id || creatingOrder) return;
 
         setOrderError("");
         setCreatingOrder(true);
         try {
-            const { data } = await ZalopayApi.createOrder(course.id);
-            if (!data?.order_url) {
-                throw new Error("Không nhận được đường dẫn thanh toán từ ZaloPay.");
+            const { data } = await SePayApi.createOrder(course.id);
+            if (!data?.qrUrl) {
+                throw new Error("Không nhận được mã QR thanh toán từ SePay.");
             }
-            window.location.href = data.order_url;
+            setOrder(data);
+            startPolling(data.orderCode);
         } catch (error) {
-            console.error("Error creating ZaloPay order:", error);
+            console.error("Error creating SePay order:", error);
             if (error?.response?.status === 401 || error?.response?.status === 403) {
                 setOrderError("Bạn cần đăng nhập để đăng ký khóa học.");
             } else {
@@ -35,8 +60,14 @@ export default function RegisterBtn(props) {
                     "Không thể tạo đơn thanh toán. Vui lòng thử lại sau."
                 );
             }
+        } finally {
             setCreatingOrder(false);
         }
+    };
+
+    const cancelOrder = () => {
+        stopPolling();
+        setOrder(null);
     };
 
     const checkRegister = async () => {
@@ -46,7 +77,7 @@ export default function RegisterBtn(props) {
             if (data){
                 setIsRegistered(true);
             }
-            
+
         } catch (error) {
             console.error("Error checking registration:", error);
             return false;
@@ -56,8 +87,12 @@ export default function RegisterBtn(props) {
     useEffect(() => {
         if (!course?.id) return;
         checkRegister();
-        
+
     }, [course?.id]);
+
+    useEffect(() => {
+        return () => stopPolling();
+    }, []);
 
     return (
         <>
@@ -66,15 +101,29 @@ export default function RegisterBtn(props) {
             ) : (
                 <div className={styles.actions}>
                     {isRegistered ? (
-                        // <GoToCourseBtn course={course} />
                         <button className={`${styles.button} ${styles.secondary}`}>Go to Course</button>
+                    ) : order ? (
+                        <div className={styles.qrBox}>
+                            <p className={styles.qrHint}>
+                                Quét mã QR bằng app ngân hàng để chuyển khoản{" "}
+                                <strong>{order.amount?.toLocaleString("vi-VN")}đ</strong>
+                            </p>
+                            <img className={styles.qrImage} src={order.qrUrl} alt="Mã VietQR thanh toán" />
+                            <p className={styles.qrWaiting}>Đang chờ thanh toán...</p>
+                            <button
+                                className={`${styles.button} ${styles.secondary}`}
+                                onClick={cancelOrder}
+                            >
+                                Huỷ
+                            </button>
+                        </div>
                     ) : (
                         <button
                             className={`${styles.button} ${styles.primary}`}
-                            onClick={createZaloPayOrder}
+                            onClick={createSePayOrder}
                             disabled={creatingOrder}
                         >
-                            {creatingOrder ? "Đang chuyển sang trang thanh toán..." : "Register"}
+                            {creatingOrder ? "Đang tạo mã QR..." : "Register"}
                         </button>
                     )}
                     {orderError && <p className={styles.error}>{orderError}</p>}

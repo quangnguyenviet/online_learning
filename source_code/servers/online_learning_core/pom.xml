@@ -110,13 +110,6 @@
 			<version>2.20.66</version>
 		</dependency>
 
-		<!-- JSON handling -->
-		<dependency>
-			<groupId>org.json</groupId>
-			<artifactId>json</artifactId>
-			<version>20230227</version>
-		</dependency>
-
 <!--		lay do dai video-->
 		<dependency>
 			<groupId>net.bramp.ffmpeg</groupId>
